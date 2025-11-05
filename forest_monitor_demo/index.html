@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>长林小蠹智能监测可视化系统</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="header">长林小蠹智能监测可视化系统</div>
+
+    <div id="map-container">
+        <img src="img/map.jpg" alt="山东卫星地图" id="map">
+
+        <!-- 三个监测点 -->
+        <div class="point" id="point1" data-name="日照" onclick="showPopup(1)"></div>
+        <div class="point" id="point2" data-name="烟台" onclick="showPopup(2)"></div>
+        <div class="point" id="point3" data-name="威海" onclick="showPopup(3)"></div>
+
+        <!-- 弹窗 -->
+        <div class="popup" id="popup">
+            <span class="close" onclick="closePopup()">×</span>
+            <div class="loader" id="loader"></div>
+            <img src="" alt="采集照片" id="popup-img" style="display:none;">
+            <div class="result" id="popup-result"></div>
+            <div class="time" id="popup-time"></div>
+        </div>
+
+        <!-- 左侧状态栏 -->
+        <div id="sidebar">
+            <h3>系统状态</h3>
+            <p id="system-status">等待操作</p>
+
+            <h4>监测点状态</h4>
+            <ul>
+                <li id="status-point1">日照：等待采集</li>
+                <li id="status-point2">烟台：等待采集</li>
+                <li id="status-point3">威海：等待采集</li>
+            </ul>
+
+            <h4>功能操作</h4>
+            <button onclick="showPopup(1)">日照监测点位采集</button>
+            <button onclick="showPopup(2)">烟台监测点位采集</button>
+            <button onclick="showPopup(3)">威海监测点位采集</button>
+            <button onclick="refreshStatus()">刷新状态</button>
+
+            <h4>统计信息</h4>
+            <p id="count-point1">日照：0只</p>
+            <p id="count-point2">烟台：0只</p>
+            <p id="count-point3">威海：0只</p>
+            <p id="total-count">总识别数量：0只</p>
+
+            <h4>系统功能展示</h4>
+            <button onclick="openFlow()">查看系统流程图</button>
+        </div>
+    </div>
+
+    <!-- 系统流程弹出框 -->
+    <div id="flow-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeFlow()">&times;</span>
+            <h2>系统流程示意图</h2>
+            <img src="img/liuchengtu.jpg" alt="系统流程图">
+            <p>
+                本系统在长林小蠹诱捕装置中集成摄像头与边缘计算设备（树莓派），实现害虫图像的自动采集与识别。识别结果和监测数据实时上传至云端，构建“采集—识别—统计—可视化”一体化的智能监测流程。
+（a）展示远程图像采集与识别监测过程；（b）展示诱捕器与树莓派及电源的野外部署。
+            </p>
+        </div>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>
